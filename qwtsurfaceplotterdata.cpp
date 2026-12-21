@@ -33,15 +33,8 @@ double ribi::QwtSurfacePlotterData::value(const double x, const double y) const 
 
   const double xs[2] = { x,y };
   const double z = m_function_parser->Eval(xs);
-  if (!m_function_parser->EvalError())
-  {
-    return z;
-  }
-  else
-  {
-    assert(!"Should not get here");
-    return 0.0;
-  }
+  //Points where the function cannot be evaluated (e.g. a division by zero) are plotted as zero
+  return m_function_parser->EvalError() ? 0.0 : z;
 
   /*
   const double c = 0.842;
